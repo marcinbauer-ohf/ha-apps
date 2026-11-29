@@ -1,0 +1,25 @@
+name: Kaneo
+version: "2.22.0-1"
+slug: kaneo
+description: Simple open source kanban and project management, with a built-in MCP server for AI tools
+url: https://github.com/usekaneo/kaneo
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: true
+# Postgres runs inside the app; a cold backup stops it first so the database is consistent.
+backup: cold
+ports:
+  5173/tcp: 5173
+ports_description:
+  5173/tcp: Kaneo web app, API and MCP endpoint
+webui: http://[HOST]:[PORT:5173]
+watchdog: tcp://[HOST]:[PORT:5173]
+options:
+  client_url: http://homeassistant.local:5173
+  disable_registration: false
+schema:
+  client_url: url
+  disable_registration: bool
